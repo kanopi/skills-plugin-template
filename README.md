@@ -39,8 +39,10 @@ no per-repo edits needed.
   parity, frontmatter, Codex TOML parity, routing-eval config, packaging.
   **All counts are dynamic parity checks** (directories vs README entries,
   agent dirs vs TOML files) — never hardcode counts of things that grow.
-- `.github/workflows/test.yml` — BATS + frontmatter + routing evals +
-  codex parity + secret scan + JSON/YAML validation
+- `.circleci/config.yml`: per-push CI on CircleCI, covering BATS,
+  frontmatter, routing evals, codex parity, secret scan, and JSON/YAML
+  validation. Two jobs on the `small` resource class (GitHub Actions
+  minutes are metered org-wide, so per-push CI lives on CircleCI).
 - `.github/workflows/release-artifacts.yml` — attaches plugin zip and
   `.skill` files to GitHub releases
 - `.github/workflows/behavioral-evals.yml` — behavioral evals (smoke
@@ -125,6 +127,12 @@ Then work through this checklist:
    node scripts/run-evals.js --min-rank1 75
    ./scripts/check-codex-parity.sh
    ```
+
+9. **CircleCI** — add the new repo as a project in the Kanopi CircleCI
+   org so `.circleci/config.yml` runs per-push (Projects > Set Up
+   Project, or `POST /api/v1.1/project/github/kanopi/<repo>/follow`).
+   Per-push CI does not run on GitHub Actions; Actions is reserved for
+   the release and behavioral-eval workflows above.
 
 ## Recommended skill-content guardrails
 

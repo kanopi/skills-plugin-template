@@ -419,6 +419,10 @@ skip_without_agents() {
   fi
 }
 
+@test "circleci config exists (per-push CI gate)" {
+  [ -f ".circleci/config.yml" ]
+}
+
 @test "release-artifacts workflow exists" {
   [ -f ".github/workflows/release-artifacts.yml" ]
 }

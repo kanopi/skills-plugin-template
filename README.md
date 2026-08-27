@@ -1,9 +1,6 @@
 # Kanopi Skills Plugin Template
 
-Shared tooling scaffold for Kanopi's Claude Code skills plugins
-(cms-cultivator, delivery-record, premium-service-skills, devops-skills,
-pm-skills, and future plugins). Clone it, detach it, and adapt — the
-template is **not** a submodule; each plugin owns its copy.
+Shared tooling scaffold for Kanopi's Claude Code skills plugins.
 
 ## What's included
 
